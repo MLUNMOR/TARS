@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+  <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="MotoretGazeboSystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+
+      <!-- Ruedas TRASERAS: velocity command + position/velocity state -->
+      <joint name="rear_left_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">-100</param>
+          <param name="max">100</param>
+        </command_interface>
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+
+      <joint name="rear_right_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">-100</param>
+          <param name="max">100</param>
+        </command_interface>
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+
+      <!-- Ruedas DELANTERAS (steering): position command + position/velocity state 
+  -->
+      <joint name="front_left_steering_joint">
+        <command_interface name="position">
+          <param name="min">-0.6108652</param>
+          <param name="max">0.6108652</param>
+        </command_interface>
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+
+      <joint name="front_right_steering_joint">
+        <command_interface name="position">
+          <param name="min">-0.6108652</param>
+          <param name="max">0.6108652</param>
+        </command_interface>
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+
+      <!-- Ruedas DELANTERAS (giro): velocity state only (no command, giran libre) -->
+      <joint name="front_left_wheel_joint">
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+
+      <joint name="front_right_wheel_joint">
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+    </ros2_control>
+
+  </robot>

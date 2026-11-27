@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    wheel_radius: 0.05
+    wheel_separation: 0.4      # track_width (para compat)
+    wheelbase: 0.4             # L = distancia eje trasero → eje delantero
+    track_width: 0.4           # W = distancia rueda izq → der
+    max_steering_angle: 0.6108652
+    max_velocity: 5.0
+
+odometry_node:
+  ros__parameters:
+    odom_frame: "odom"
+    base_frame: "base_footprint"
+    integration: "exact"       # euler | rk2 | exact
