@@ -1,0 +1,14 @@
+simple_mux:
+  ros__parameters:
+    #Timeouts
+    timeout_sec: 0.5
+    perm_timeout: 10.0
+
+    #Tópicos de velocidad (TwistStamped)
+    teleop_topic: "/cmd_vel_teleop"
+    voice_topic: "/cmd_vel_voice"
+    output_topic: "/cmd_vel"
+    
+    #Locks
+    e_stop_topic: "/e_stop"
+    perm_topic: "/perm"
