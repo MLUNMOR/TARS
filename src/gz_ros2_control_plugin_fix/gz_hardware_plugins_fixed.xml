@@ -1,0 +1,10 @@
+<library path="gz_ros2_control_wrapper">
+  <class
+    name="gz_ros2_control/GazeboSimSystemFixed"
+    type="gz_ros2_control_plugin_fix::GazeboSimSystemWrapper"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>
+      ros2_control hardware component wrapper for gz_ros2_control::GazeboSimSystem with correct base class.
+    </description>
+  </class>
+</library>

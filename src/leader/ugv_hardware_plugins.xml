@@ -1,0 +1,10 @@
+<library path="ugv_hardware_interface">
+  <class
+    name="leader/UGVHardwareInterface"
+    type="leader::UGVHardwareInterface"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>
+      UGV hardware interface using ROS topics via ros_gz_bridge.
+    </description>
+  </class>
+</library>

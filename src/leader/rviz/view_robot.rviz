@@ -1,0 +1,104 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 78
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /RobotModel1
+      Splitter Ratio: 0.5
+  - Class: rviz_common/Views
+    Name: Views
+  - Class: rviz_common/Time
+    Name: Time
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Style: Lines
+    - Axes Length: 1
+      Axes Radius: 0.05
+      Class: rviz_default_plugins/Axes
+      Enabled: true
+      Name: Axes
+      Reference Frame: <Fixed Frame>
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+      Name: RobotModel
+      Description Topic: robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_footprint
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetInitialPose
+    - Class: rviz_default_plugins/SetGoal
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 3.8427915573120117
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Orbit
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.7359562516212463
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins/Orbit)
+      Yaw: 0.6782422065734863
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 876
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000100000000000001e100000344fc0200000003fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038dfc0200000002fb000003520000000a0000038d0000000000000000000000000000000000000000
+  Views:
+    collapsed: false
+  Width: 1356
+  X: 0
+  Y: 0
