@@ -88,7 +88,7 @@
 
     <!-- 4. Parachoques Trasero  -->
     <visual name="rear_bumper_visual">
-      <origin xyz="-0.48 0 0.091" rpy="0 0 0"/>
+      <origin xyz="-0.48 0 0.091" rpy="0 ${pi} 0"/>
       <geometry>
         <mesh filename="package://leader/meshes/bumper.dae"/>
       </geometry>
