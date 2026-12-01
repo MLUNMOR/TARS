@@ -1,4 +1,0 @@
-gz_ros2_control:
-  robot_description: /robot_description_full
-  update_rate: 50
-  joint_state_topic: /joint_states

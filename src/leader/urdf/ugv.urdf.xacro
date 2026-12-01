@@ -1,23 +1,8 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="tactical_ugv">
 
-  <!-- ========================================== -->
-  <!-- Materiales globales                        -->
-  <!-- ========================================== -->
-  <material name="tactical_black">
-    <color rgba="0.102 0.102 0.102 1.0"/>
-  </material>
-  <material name="tactical_black_1">
-    <color rgba="0.102 0.102 0.102 1.0"/>
-  </material>
-  <material name="tactical_black_2">
-    <color rgba="0.102 0.102 0.102 1.0"/>
-  </material>
-  <material name="tactical_black_3">
-    <color rgba="0.102 0.102 0.102 1.0"/>
-  </material>
-  <material name="tactical_black_4">
-    <color rgba="0.102 0.102 0.102 1.0"/>
+  <material name="ugv_dark_grey">
+    <color rgba="0.15 0.15 0.15 1.0"/>
   </material>
 
   <!-- ========================================== -->
@@ -31,7 +16,7 @@
 
   <xacro:property name="wheelbase_half" value="0.256" />
   <xacro:property name="track_half" value="0.2854" />
-<xacro:property name="wheel_z_offset" value="0.03282" />
+  <xacro:property name="wheel_z_offset" value="0.03282" />
   <xacro:property name="ground_clearance" value="0.13228" />
 
 
@@ -65,7 +50,6 @@
       <geometry>
         <mesh filename="package://leader/meshes/base_link.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- 2. Cubierta Superior -->
@@ -74,7 +58,6 @@
       <geometry>
         <mesh filename="package://leader/meshes/top_chassis.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- 3. Parachoques Delantero -->
@@ -83,7 +66,6 @@
       <geometry>
         <mesh filename="package://leader/meshes/bumper.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- 4. Parachoques Trasero  -->
@@ -92,7 +74,6 @@
       <geometry>
         <mesh filename="package://leader/meshes/bumper.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- 5. Rail Superior de Carga / Accesorios -->
@@ -101,7 +82,6 @@
       <geometry>
         <mesh filename="package://leader/meshes/user_rail.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- 6. Placa Superior (plancha superior) -->
@@ -110,43 +90,6 @@
       <geometry>
         <mesh filename="package://leader/meshes/top_plate.dae"/>
       </geometry>
-      <material name="tactical_black"/>
-    </visual>
-
-    <!-- 7. Bahía de carga -->
-    <visual name="cargo_bay_visual">
-      <origin xyz="0.0 0 0.155" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.500 0.385 0.155"/>
-      </geometry>
-      <material name="tactical_black"/>
-    </visual>
-
-    <!-- 8. Torre de sensores delantera -->
-    <visual name="sensor_tower_visual">
-      <origin xyz="0.374 0 0.215" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.20 0.25 0.225"/>
-      </geometry>
-      <material name="tactical_black"/>
-    </visual>
-
-    <!-- 9. Placa de soporte superior (cima torre) -->
-    <visual name="gimbal_plate_visual">
-      <origin xyz="0.424 0 0.400" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.06 0.06 0.01"/>
-      </geometry>
-      <material name="tactical_black"/>
-    </visual>
-
-    <!-- 10. Sensor planar 2D inferior -->
-    <visual name="planar_sensor_visual">
-      <origin xyz="0.474 0 0.127" rpy="${pi/2} 0 0"/>
-      <geometry>
-        <cylinder radius="0.045" length="0.05"/>
-      </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- 11. Sensor LiDAR 3D Velodyne VLP-16 (reubicado sobre la torre frontal) -->
@@ -156,21 +99,18 @@
       <geometry>
         <mesh filename="package://leader/meshes/VLP16_base_1.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
     <visual name="vlp16_base_2_visual">
       <origin xyz="0.424 0 0.327" rpy="0 0 0"/>
       <geometry>
         <mesh filename="package://leader/meshes/VLP16_base_2.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
     <visual name="vlp16_scan_visual">
       <origin xyz="0.424 0 0.327" rpy="0 0 0"/>
       <geometry>
         <mesh filename="package://leader/meshes/VLP16_scan.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- 12. Cámara RealSense Frontal (reubicada sobre la torre frontal) -->
@@ -180,7 +120,6 @@
       <geometry>
         <mesh filename="package://leader/meshes/realsense.dae"/>
       </geometry>
-      <material name="tactical_black"/>
     </visual>
 
     <!-- Colisiones del Chasis -->
@@ -205,6 +144,44 @@
   </link>
 
   <!-- ========================================== -->
+  <!-- Bahía de carga (link independiente)        -->
+  <!-- ========================================== -->
+  <link name="$(arg prefix)cargo_bay_link">
+    <visual name="cargo_bay_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.500 0.385 0.155"/>
+      </geometry>
+      <material name="ugv_dark_grey"/>
+    </visual>
+  </link>
+
+  <joint name="$(arg prefix)cargo_bay_joint" type="fixed">
+    <parent link="$(arg prefix)base_link"/>
+    <child link="$(arg prefix)cargo_bay_link"/>
+    <origin xyz="0.0 0 0.155" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ========================================== -->
+  <!-- Torre frontal de sensores (link indep.)    -->
+  <!-- ========================================== -->
+  <link name="$(arg prefix)sensor_tower_link">
+    <visual name="sensor_tower_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.164 0.164 0.200"/>
+      </geometry>
+      <material name="ugv_dark_grey"/>
+    </visual>
+  </link>
+
+  <joint name="$(arg prefix)sensor_tower_joint" type="fixed">
+    <parent link="$(arg prefix)base_link"/>
+    <child link="$(arg prefix)sensor_tower_link"/>
+    <origin xyz="0.395 0 0.227" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ========================================== -->
   <!-- Macro de Rueda Skid-Steer                  -->
   <!-- ========================================== -->
   <xacro:macro name="wheel" params="wheel_prefix x_reflect y_reflect">
@@ -221,7 +198,6 @@
         <geometry>
           <mesh filename="package://leader/meshes/wheel.dae"/>
         </geometry>
-        <material name="tactical_black"/>
       </visual>
 
       <collision>

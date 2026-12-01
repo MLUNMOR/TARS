@@ -41,7 +41,9 @@ class TeleopKeyboard(Node):
         super().__init__('ugv_teleop_keyboard')
         self.linear_speed = self.declare_parameter('linear_speed', 0.5).value
         self.angular_speed = self.declare_parameter('angular_speed', 1.5).value
-        self.cmd_vel_pub = self.create_publisher(TwistStamped, '/velocity_controller/commands', 10)
+        self.cmd_vel_pub = self.create_publisher(
+            TwistStamped, '/diff_drive_controller/cmd_vel', 10
+        )
 
         self.linear = 0.0
         self.angular = 0.0
@@ -54,6 +56,7 @@ class TeleopKeyboard(Node):
 
     def publish_cmd_vel(self):
         msg = TwistStamped()
+        msg.header.stamp = self.get_clock().now().to_msg()
         msg.header.frame_id = 'base_footprint'
         msg.twist.linear.x = self.linear
         msg.twist.angular.z = self.angular

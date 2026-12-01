@@ -3,8 +3,7 @@
 
   <ros2_control name="TacticalUGVSystem" type="system">
     <hardware>
-      <plugin>leader/UGVHardwareInterface</plugin>
-      <param name="robot_description_topic">/robot_description</param>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
     </hardware>
 
     <joint name="rear_left_wheel_joint">
@@ -33,7 +32,6 @@
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
-
 
     <joint name="front_right_wheel_joint">
       <command_interface name="velocity">
